@@ -2,7 +2,7 @@
 
 Quark Media Toolkit 运行在 Linux 云电脑上。把片名发给 AI，QMT 会查找可用的夸克分享，核对网盘库存，保存缺少的影片或集数。连载作品可以按播出进度追更。
 
-[功能介绍](FEATURES.md) · [安装指南](INSTALL.md) · [隐私说明](PRIVACY.md) · [常见问题](FAQ.md) · [下载 2.7.19](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.19-r6)
+[功能介绍](FEATURES.md) · [安装指南](INSTALL.md) · [隐私说明](PRIVACY.md) · [常见问题](FAQ.md) · [下载 2.7.19](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.19-r7)
 
 ## 功能概览
 

@@ -40,4 +40,4 @@
 | `~/pansou` | 搜索服务、配置、日志与缓存 |
 | `~/.config/pansou-maintenance.json`、`~/.local/share/pansou-maintenance` | 维护配置和恢复状态 |
 | `~/qmt-runtime/quark`、`~/.agents/skills/quarkclouddrive` | CLI 运行副本与官方组件，可能与其他工具共用 |
-| `~/.venvs/qmt`、`~/.local/share/qmt-kit.*` | 虚拟环境与安装资料，逐项核对，勿批量删除 |
+| `~/.venvs/qmt`、`~/.local/share/qmt-install-2.7.19-r7`、旧版 `~/.local/share/qmt-kit.*` | 虚拟环境与安装资料，逐项核对，勿批量删除 |

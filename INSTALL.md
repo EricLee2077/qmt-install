@@ -4,48 +4,35 @@
 
 安装前请阅读[个人非商业使用许可证](LICENSE)。未经 EricLee2077 事先书面授权，禁止商业使用和二次分发。保留解压目录中的 LICENSE。
 
-## 1. 检查环境
+## 1. 安装前
 
-- 在下载前检查 curl、sha256sum、cmp、Python 3.9+ 和 venv。运行还需 Node.js（建议 22）、ps 和 bsdtar。
-- Debian 系列可按需安装 curl、coreutils、diffutils、python3、python3-venv、nodejs、procps 和 libarchive-tools。
-- 核实外部无法访问服务端口。PanSou 可能通配监听且未启用认证，禁止公网映射或自动转发。无法隔离时只做预检。
+确认是用户专用的持久 Linux 环境，支持 AMD64 和 ARM64。先核实防火墙隔离了外部入站连接，包括随机端口，并关闭自动端口转发。PanSou 可能通配监听且未启用认证。无法确认时停止，不能代用户假设已隔离。安装器不会修改防火墙。
 
-## 2. 下载并校验
+使用同一用户和 HOME。先检查 Bash、curl、Python 3.9+、flock、diff、cmp 和 sha256sum。仅在已获系统安装权限时补齐缺项。已有正式部署先核对归属，禁止覆盖、清场或重复创建任务。
 
-在独立持久目录执行。从同一发布标签读取校验值和安装包，校验失败立即停止。保留解压目录供后续会话读取。
+## 2. 一次调用
 
-~~~sh
+将整段交给一个终端执行。入口与安装包均固定在同一发布标签，校验失败即停止。
+
+~~~bash
 set -eu
-mkdir -p "$HOME/.local/share"
-cd "$(mktemp -d "$HOME/.local/share/qmt-kit.XXXXXXXX")"
-curl -fsSLO https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.19-r6/SHA256SUMS
-curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r6/QMT-2.7.19.zip
-sha256sum -c SHA256SUMS
-python3 -m zipfile -e QMT-2.7.19.zip .
-cd QMT-2.7.19
+entry=$(mktemp)
+trap 'rm -f "$entry"' EXIT
+curl -qfsSL --proto '=https' --connect-timeout 10 --max-time 60 https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.19-r7/bootstrap.sh -o "$entry"
+echo "a4b3f88bcfd8d2b612b0aad70117eb6155b6c5a84edafb85a1d371bdafe2de9a  $entry" | sha256sum -c -
+bash "$entry" --private-network
 ~~~
 
-## 3. 安装
+脚本按需补齐 Node.js、ps、bsdtar 和 venv，使用系统 apt 时需要非交互安装权限。其他系统请预装缺项。完整测试通过后并行准备夸克官方 CLI 和 QMT、[PanSou](https://github.com/fish2018/pansou)（Copyright © 2025 fish2018，保留 [MIT 许可](PanSou-LICENSE.txt)）。网络中断后重跑同一段，复用已校验的组件。文件冲突、校验异常或主动停机应先核实，禁止强制覆盖。安装完成仅表示本机检查通过。
 
-搜索服务采用 [fish2018 的 PanSou](https://github.com/fish2018/pansou)，Copyright (c) 2025 fish2018。请保留随包提供的 [MIT 许可证原文](PanSou-LICENSE.txt)。安装后将其放在 PanSou 程序旁，已有不同许可文件时保留原件并报告差异。
+## 3. 进入安装环境
 
-从解压根目录执行。以下各段沿用同一 Shell，遇错停止。
+后续每个终端和定时任务沿用同一用户、虚拟环境与安全变量。授权前执行以下命令。
 
 ~~~sh
-python3 -m venv "$HOME/.venvs/qmt"
 . "$HOME/.venvs/qmt/bin/activate"
-python3 -m pip install opencc-python-reimplemented==0.1.7
-python3 -B deploy/install.py --check
-sh install.sh --test
-python3 -B deploy/quark_cli.py
-python3 -B deploy/install.py --private-network
-if [ ! -e "$HOME/pansou/LICENSE" ] && [ ! -L "$HOME/pansou/LICENSE" ]; then
-  cp -n PanSou-LICENSE.txt "$HOME/pansou/LICENSE"
-fi
-cmp PanSou-LICENSE.txt "$HOME/pansou/LICENSE"
+cd "$HOME/.local/share/qmt-install-2.7.19-r7/QMT-2.7.19"
 ~~~
-
-后续所有会话和定时任务沿用该虚拟环境、HOME 与安全变量。PanSou 默认 8888，使用 python3 -B "$HOME/pansou/manage.py" 配合 status、start、restart、stop 管理。
 
 ## 4. 本人授权
 
