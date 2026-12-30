@@ -18,8 +18,8 @@
 set -eu
 mkdir -p "$HOME/.local/share"
 cd "$(mktemp -d "$HOME/.local/share/qmt-kit.XXXXXXXX")"
-curl -fsSLO https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.19-r5/SHA256SUMS
-curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r5/QMT-2.7.19.zip
+curl -fsSLO https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.19-r6/SHA256SUMS
+curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r6/QMT-2.7.19.zip
 sha256sum -c SHA256SUMS
 python3 -m zipfile -e QMT-2.7.19.zip .
 cd QMT-2.7.19
