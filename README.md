@@ -2,7 +2,7 @@
 
 把片名发给云电脑上的 AI，Quark Media Toolkit 会搜索夸克分享、核对库存、优先选择 4K 并补齐缺集。支持电影、剧集、动漫和综艺，可预约、追更和整理中文字幕。
 
-[功能介绍](FEATURES.md) · [安装指南](INSTALL.md) · [隐私说明](PRIVACY.md) · [常见问题](FAQ.md) · [下载 2.7.19 r7](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.19-r7)
+[功能介绍](FEATURES.md) · [安装指南](INSTALL.md) · [隐私说明](PRIVACY.md) · [常见问题](FAQ.md) · [下载 2.7.20 r1](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.20-r1)
 
 ## 一句话安装
 
@@ -21,6 +21,8 @@
 | 自动追更可用 | 后台调度、消息投递及回执均已验证，可以预约和自动追更 |
 
 > **扫码前请留意**　登录状态保存在云电脑上。授权核验会读取网盘根目录，默认保存路径不限制 CLI 的访问权限。需要隔离私人资料时，建议使用独立账号。
+
+已有 2.7.19 用户请按[升级说明](FAQ.md#升级与恢复)原地升级，保留授权、库存和任务。
 
 ## 怎么发片名
 
