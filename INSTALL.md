@@ -2,6 +2,8 @@
 
 适用于全新 Linux AMD64 或 ARM64 单用户持久环境。先核对同一 HOME、后台进程、凭据安全注入和平台能力。已有安装或维护任务需先核对归属，不覆盖、不重复创建。不要导入他人配置。仅访问授权数据，不清场、不真实转存。
 
+安装前请阅读[个人非商业使用许可证](LICENSE)。未经 EricLee2077 事先书面授权，禁止商业使用和二次分发。保留解压目录中的 LICENSE。
+
 ## 取得公开包
 
 在独立持久目录执行。先从公开仓库 main 读取校验值，校验失败立即停止。保留解压目录供后续会话读取。
@@ -11,7 +13,7 @@ set -eu
 mkdir -p "$HOME/.local/share"
 cd "$(mktemp -d "$HOME/.local/share/qmt-kit.XXXXXXXX")"
 curl -fsSLO https://raw.githubusercontent.com/EricLee2077/qmt-install/main/SHA256SUMS
-curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r2/QMT-2.7.19.zip
+curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r3/QMT-2.7.19.zip
 sha256sum -c SHA256SUMS
 python3 -m zipfile -e QMT-2.7.19.zip .
 cd QMT-2.7.19
