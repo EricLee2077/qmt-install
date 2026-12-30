@@ -2,7 +2,7 @@
 
 **Quark Media Toolkit** 让你在 AI 聊天里发片名，把选中的电影、剧集、动漫和综艺保存到自己的夸克网盘。遇到连载作品，AI 还能按排期检查新集，入库后通知你。
 
-**2.7.19**　·　[个人非商业许可](LICENSE)　·　Linux AMD64 / ARM64　·　[安装说明](INSTALL.md)　·　[下载安装包](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.19-r3)
+**2.7.19**　·　[个人非商业许可](LICENSE)　·　Linux AMD64 / ARM64　·　[安装说明](INSTALL.md)　·　[下载安装包](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.19-r4)
 
 ## 🔐 扫码前，先了解网盘和隐私
 
@@ -122,6 +122,10 @@ QMT 是独立第三方工具，与夸克网盘及其他服务提供方没有官�
 
 仅处理你有权访问和保存的内容。公开安装包包含 Python 程序、测试和通用说明。每位用户使用自己的账号与授权。
 
-[PanSou](https://github.com/fish2018/pansou)、夸克官方 CLI 和 OpenCC 在安装时单独获取，请遵守各自许可及服务条款。[TVmaze](https://www.tvmaze.com/api) 数据按 CC BY-SA 使用。
+**网盘资源搜索由 [fish2018](https://github.com/fish2018) 开发的 [PanSou](https://github.com/fish2018/pansou) 提供。** 感谢原作者和贡献者。QMT 在云电脑上部署并调用这个独立项目。
+
+PanSou · Copyright (c) 2025 fish2018 · [MIT 许可证原文](PanSou-LICENSE.txt)
+
+PanSou、夸克官方 CLI 和 OpenCC 在安装时单独获取，请遵守各自许可及服务条款。[TVmaze](https://www.tvmaze.com/api) 数据按 CC BY-SA 使用。
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.

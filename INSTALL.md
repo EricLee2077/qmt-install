@@ -13,13 +13,15 @@ set -eu
 mkdir -p "$HOME/.local/share"
 cd "$(mktemp -d "$HOME/.local/share/qmt-kit.XXXXXXXX")"
 curl -fsSLO https://raw.githubusercontent.com/EricLee2077/qmt-install/main/SHA256SUMS
-curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r3/QMT-2.7.19.zip
+curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r4/QMT-2.7.19.zip
 sha256sum -c SHA256SUMS
 python3 -m zipfile -e QMT-2.7.19.zip .
 cd QMT-2.7.19
 ~~~
 
 ## 安装
+
+搜索服务采用 [fish2018 的 PanSou](https://github.com/fish2018/pansou)，Copyright (c) 2025 fish2018。请保留随包提供的 [MIT 许可证原文](PanSou-LICENSE.txt)。安装后将其放在 PanSou 程序旁，已有不同许可文件时保留原件并报告差异。
 
 需 curl、Python 3.9+ 和 venv、Node.js（建议 22）、ps、bsdtar。缺项时用系统包管理器补齐，Debian 系列对应 curl python3 python3-venv nodejs procps libarchive-tools。先核实外部无法访问监听端口，禁止公网映射或自动转发。PanSou 可能通配监听且未启用认证，未隔离时停止在预检。以下从解压根目录执行。
 
@@ -31,6 +33,10 @@ python3 -B deploy/install.py --check
 sh install.sh --test
 python3 -B deploy/quark_cli.py
 python3 -B deploy/install.py --private-network
+if [ ! -e "$HOME/pansou/LICENSE" ] && [ ! -L "$HOME/pansou/LICENSE" ]; then
+  cp -n PanSou-LICENSE.txt "$HOME/pansou/LICENSE"
+fi
+cmp PanSou-LICENSE.txt "$HOME/pansou/LICENSE"
 ~~~
 
 后续所有会话和定时任务沿用该虚拟环境、HOME 与安全变量。PanSou 默认 8888，使用 python3 -B "$HOME/pansou/manage.py" 配合 status、start、restart、stop 管理。
