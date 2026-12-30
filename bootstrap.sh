@@ -6,7 +6,7 @@ umask 077
   { echo 'Requires a private Linux host and --private-network' >&2; exit 2; }
 for cmd in curl flock diff sha256sum cmp python3; do command -v "$cmd" >/dev/null || { echo "Missing $cmd" >&2; exit 1; }; done
 python3 -I -c 'import sys; sys.exit(sys.version_info < (3,9))'
-tag=install-2.7.20-r1
+tag=install-2.7.20-r2
 base="$HOME/.local/share/qmt-$tag"
 mkdir -p "$base"
 cd "$base"

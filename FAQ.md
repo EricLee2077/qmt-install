@@ -22,14 +22,14 @@
 
 先在 `~/qmt` 运行 `python3 -B -m qmt --version`。安装包的 r 编号表示分发修订，同为 2.7.20 时无需升级程序。
 
-从公开 r7 升至 2.7.20 时，确认是安装器管理的 2.7.19、无在途操作或未决写入，记录已有任务和绑定。使用同一用户、HOME、密钥和数据目录。不清场，不重复创建任务。校验或测试失败立即停止。
+从公开 r7 升至 2.7.20 时，确认是安装器管理的 2.7.19、无在途操作或未决写入，记录已有任务和绑定。使用同一用户、HOME、密钥和数据目录。不清场，不重复创建任务。校验或快速检查失败立即停止。
 
 ~~~bash
 set -eu
 umask 077
 . "$HOME/.venvs/qmt/bin/activate"
 cd "$(mktemp -d "$HOME/.local/share/qmt-kit.XXXXXXXX")"
-tag=install-2.7.20-r1
+tag=install-2.7.20-r2
 curl -qfsSLO --proto '=https' "https://raw.githubusercontent.com/EricLee2077/qmt-install/$tag/SHA256SUMS"
 curl -qfsSLO --proto '=https' "https://github.com/EricLee2077/qmt-install/releases/download/$tag/QMT-2.7.20.zip"
 grep -Ex '[0-9a-f]{64}  QMT-2\.7\.20\.zip' SHA256SUMS > expected
@@ -37,7 +37,6 @@ sha256sum -c expected
 python3 -I -m zipfile -e QMT-2.7.20.zip .
 cd QMT-2.7.20
 sh install.sh --check
-sh install.sh --test
 sh install.sh --upgrade
 ~~~
 
@@ -59,4 +58,4 @@ sh install.sh --upgrade
 | `~/pansou` | 搜索服务、配置、日志与缓存 |
 | `~/.config/pansou-maintenance.json`、`~/.local/share/pansou-maintenance` | 维护配置和恢复状态 |
 | `~/qmt-runtime/quark`、`~/.agents/skills/quarkclouddrive` | CLI 运行副本与官方组件，可能与其他工具共用 |
-| `~/.venvs/qmt`、`~/.local/share/qmt-install-2.7.20-r1`、`~/.local/share/qmt-install-2.7.19-r7`、`~/.local/share/qmt-kit.*` | 虚拟环境与安装资料，逐项核对，勿批量删除 |
+| `~/.venvs/qmt`、`~/.local/share/qmt-install-2.7.20-r2`、`~/.local/share/qmt-install-2.7.20-r1`、`~/.local/share/qmt-install-2.7.19-r7`、`~/.local/share/qmt-kit.*` | 虚拟环境与安装资料，逐项核对，勿批量删除 |

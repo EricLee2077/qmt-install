@@ -2,7 +2,7 @@
 
 把片名发给云电脑上的 AI，Quark Media Toolkit 会搜索夸克分享、核对库存、优先选择 4K 并补齐缺集。支持电影、剧集、动漫和综艺，可预约、追更和整理中文字幕。
 
-[功能介绍](FEATURES.md) · [安装指南](INSTALL.md) · [隐私说明](PRIVACY.md) · [常见问题](FAQ.md) · [下载 2.7.20 r1](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.20-r1)
+[功能介绍](FEATURES.md) · [安装指南](INSTALL.md) · [隐私说明](PRIVACY.md) · [常见问题](FAQ.md) · [下载 2.7.20 r2](https://github.com/EricLee2077/qmt-install/releases/tag/install-2.7.20-r2)
 
 ## 一句话安装
 
