@@ -1,4 +1,4 @@
-# 云电脑 AI 安装流程
+# Quark Media Toolkit（QMT）· 夸克影视工具箱 · 云电脑 AI 安装流程
 
 适用于全新 Linux AMD64 或 ARM64 单用户持久环境。先核对同一 HOME、后台进程、凭据安全注入和平台能力。已有安装或维护任务需先核对归属，不覆盖、不重复创建。不要导入他人配置。仅访问授权数据，不清场、不真实转存。
 
@@ -11,7 +11,7 @@ set -eu
 mkdir -p "$HOME/.local/share"
 cd "$(mktemp -d "$HOME/.local/share/qmt-kit.XXXXXXXX")"
 curl -fsSLO https://raw.githubusercontent.com/EricLee2077/qmt-install/main/SHA256SUMS
-curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19/QMT-2.7.19.zip
+curl -fsSLO https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.19-r2/QMT-2.7.19.zip
 sha256sum -c SHA256SUMS
 python3 -m zipfile -e QMT-2.7.19.zip .
 cd QMT-2.7.19
