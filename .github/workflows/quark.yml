@@ -1,0 +1,100 @@
+name: Quark CLI compatibility
+on:
+  schedule:
+    - cron: '0 20 * * 6' # Sunday 04:00 in China
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quark-compatibility
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      new: ${{ steps.check.outputs.new }}
+      record: ${{ steps.check.outputs.record }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: check
+        run: python3 -I .github/cli/catalog.py check
+  verify:
+    needs: check
+    if: needs.check.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, arch: x86_64}
+          - {os: ubuntu-24.04-arm, arch: aarch64}
+    outputs:
+      x86_64: ${{ steps.report.outputs.x86_64 }}
+      aarch64: ${{ steps.report.outputs.aarch64 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: prepare
+        env:
+          EXPECTED: ${{ needs.check.outputs.record }}
+        run: |
+          set -eu
+          test "$(uname -m)" = '${{ matrix.arch }}'
+          export LAB=$(mktemp -d)
+          echo "LAB=$LAB" >> "$GITHUB_ENV"
+          python3 -I .github/cli/catalog.py prepare
+          cp .github/cli/{mock.cjs,probe.py} "$LAB/"
+          cd "$LAB"
+          curl -qfsSL --proto '=https' --retry 2 --max-time 60 https://github.com/EricLee2077/qmt-install/releases/download/install-2.7.22-r1/QMT-2.7.22.zip -o kit.zip
+          echo '97c52ecd9c87354418adc77aee06e572b75ba3c3cbc0746e7b2cb70ac90c7b2f  kit.zip' | sha256sum -c -
+          python3 -I -m zipfile -e kit.zip .
+          chmod 755 "$LAB"
+          mkdir scratch
+          sudo chown nobody scratch
+      - name: Offline CLI and session replay
+        env:
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          install -m755 "$(command -v node)" "$LAB/node"
+          cd "$LAB/scratch"
+          sudo unshare --net --pid --fork --mount-proc -- setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+            env -i PATH="$LAB:/usr/bin:/bin" HOME="$LAB" PYTHONPATH="$LAB/QMT-2.7.22" \
+            timeout -k 5 60 python3 -B "$LAB/probe.py" "$LAB/qmt-runtime/quark/releases/$VERSION" "$VERSION" >"$LAB/log" 2>&1 || {
+              head -c 1600 "$LAB/log" | base64 -w 0
+              exit 1
+            }
+      - id: report
+        env:
+          RECORD: ${{ steps.prepare.outputs.record }}
+        run: echo "${{ matrix.arch }}=$RECORD" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: [check, verify]
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.new == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recheck official download and both reports
+        env:
+          EXPECTED: ${{ needs.check.outputs.record }}
+          AMD: ${{ needs.verify.outputs.x86_64 }}
+          ARM: ${{ needs.verify.outputs.aarch64 }}
+        run: |
+          set -eu
+          python3 -I .github/cli/catalog.py publish
+          git add -- quark-builds.json
+          test "$(git diff --cached --name-only)" = quark-builds.json
+          git -c user.name=EricLee2077 -c user.email=EricLee2077@users.noreply.github.com commit -m 'Record verified Quark CLI build'
+      - name: Publish without force
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main
