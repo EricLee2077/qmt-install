@@ -48,6 +48,7 @@ jobs:
           test "$(uname -m)" = '${{ matrix.arch }}'
           export LAB=$(mktemp -d)
           echo "LAB=$LAB" >> "$GITHUB_ENV"
+          echo '{}' > lab.json
           python3 -I .github/cli/catalog.py prepare
           cp .github/cli/{mock.cjs,probe.py} "$LAB/"
           cd "$LAB"
@@ -62,7 +63,7 @@ jobs:
           VERSION: ${{ steps.prepare.outputs.version }}
         run: |
           cd "$LAB/scratch"
-          sudo unshare --net -- setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+          sudo unshare --net --pid --fork --mount-proc -- setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
             env -i PATH=/usr/bin:/bin HOME="$LAB" PYTHONPATH="$LAB/QMT-2.7.22" \
             timeout -k 5 60 python3 -B "$LAB/probe.py" "$LAB/qmt-runtime/quark/releases/$VERSION" "$VERSION" >"$LAB/log" 2>&1
       - id: report

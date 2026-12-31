@@ -30,4 +30,3 @@ assert session.proc.wait(timeout=5)==0
 counts=json.loads(Path('counts.json').read_text())
 assert counts==dict(init=1,browser=1,root=2,pages=8)
 print(version,'single worker, synthetic SDK:',counts,'subtitle OK')
-
