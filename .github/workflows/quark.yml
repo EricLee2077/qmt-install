@@ -62,10 +62,14 @@ jobs:
         env:
           VERSION: ${{ steps.prepare.outputs.version }}
         run: |
+          install -m755 "$(command -v node)" "$LAB/node"
           cd "$LAB/scratch"
           sudo unshare --net --pid --fork --mount-proc -- setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
-            env -i PATH=/usr/bin:/bin HOME="$LAB" PYTHONPATH="$LAB/QMT-2.7.22" \
-            timeout -k 5 60 python3 -B "$LAB/probe.py" "$LAB/qmt-runtime/quark/releases/$VERSION" "$VERSION" >"$LAB/log" 2>&1
+            env -i PATH="$LAB:/usr/bin:/bin" HOME="$LAB" PYTHONPATH="$LAB/QMT-2.7.22" \
+            timeout -k 5 60 python3 -B "$LAB/probe.py" "$LAB/qmt-runtime/quark/releases/$VERSION" "$VERSION" >"$LAB/log" 2>&1 || {
+              head -c 1600 "$LAB/log" | base64 -w 0
+              exit 1
+            }
       - id: report
         env:
           RECORD: ${{ steps.prepare.outputs.record }}
