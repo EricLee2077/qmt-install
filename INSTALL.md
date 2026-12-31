@@ -1,8 +1,8 @@
-# QMT 2.7.21 r1 · AI 安装指南
+# QMT 2.7.22 r1 · AI 安装指南
 
 **只报告已验证的状态。** 未验证写「待验证」，失败说明原因。安装脚本退出成功或 `doctor --quick` 返回 `ok=true`，都不能证明账号授权或自动追更可用。
 
-已有 2.7.19 或 2.7.20 请走[原地升级](FAQ.md#升级与恢复)。
+已有 2.7.19、2.7.20 或 2.7.21 请走[原地升级](FAQ.md#升级与恢复)。
 
 直接执行下方安装脚本一次，按输出处理授权。无需另跑回归测试或重复安装依赖。
 
@@ -20,12 +20,12 @@
 set -eu
 entry=$(mktemp)
 trap 'rm -f "$entry"' EXIT
-curl -qfsSL --proto '=https' --connect-timeout 10 --max-time 60 https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.21-r1/bootstrap.sh -o "$entry"
-echo "a12d614b15e83bcf00d6895d4c2027bab5e9dca9549e84f5605095df7e93b438  $entry" | sha256sum -c -
+curl -qfsSL --proto '=https' --connect-timeout 10 --max-time 60 https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.22-r1/bootstrap.sh -o "$entry"
+echo "87d5616307cfbcc3ff0219bc96cec7f8e27e93e8bcbc3b0b350ee40638c2f4f0  $entry" | sha256sum -c -
 bash "$entry" --private-network
 ~~~
 
-**通过条件**　脚本正常退出，快速检查通过，QMT 版本为 2.7.21，PanSou 健康，官方 CLI 校验通过。此时仅可报告软件安装完成。
+**通过条件**　脚本正常退出，快速检查通过，QMT 版本为 2.7.22，PanSou 健康，官方 CLI 校验通过。此时仅可报告软件安装完成。
 
 ## 2. 搜存功能可用
 
@@ -33,7 +33,7 @@ bash "$entry" --private-network
 
 ~~~sh
 . "$HOME/.venvs/qmt/bin/activate"
-cd "$HOME/.local/share/qmt-install-2.7.21-r1/QMT-2.7.21"
+cd "$HOME/.local/share/qmt-install-2.7.22-r1/QMT-2.7.22"
 ~~~
 
 - **夸克**　按 `~/.agents/skills/quarkclouddrive/` 下的 `SKILL.md` 和 `references/auth.md` 核对平台与登录状态。用 Node 调用 `scripts/quark-drive.cjs`，未授权时仅向本人展示官方登录入口。遇到 `-104` 停止，禁止伪装平台或索取 Cookie。
