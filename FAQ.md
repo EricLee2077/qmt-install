@@ -10,7 +10,7 @@
 
 ## 画质与字幕
 
-**可以指定画质吗？** 2.7.20 没有用户自定义画质开关。默认优先 4K，找不到合适版本时可使用 1080P 等资源。文件标记可能与实际编码有差异，不能保证一定搜齐或找到最高画质。
+**可以指定画质吗？** 2.7.21 没有用户自定义画质开关。默认优先 4K，找不到合适版本时可使用 1080P 等资源。文件标记可能与实际编码有差异，不能保证一定搜齐或找到最高画质。
 
 **为什么播放器没有显示字幕？** 先查看「字幕文件」目录，再在播放器中手动选择当前集。播放器对样式、自动匹配和加载的支持各异。不同发行版本的时间轴可能不一致。
 
@@ -20,29 +20,29 @@
 
 ## 升级与恢复
 
-先在 `~/qmt` 运行 `python3 -B -m qmt --version`。安装包的 r 编号表示分发修订，同为 2.7.20 时无需升级程序。
+先在 `~/qmt` 运行 `python3 -B -m qmt --version`。安装包的 r 编号表示分发修订，同为 2.7.21 时无需升级程序。
 
-从公开 r7 升至 2.7.20 时，确认是安装器管理的 2.7.19、无在途操作或未决写入，记录已有任务和绑定。使用同一用户、HOME、密钥和数据目录。不清场，不重复创建任务。校验或快速检查失败立即停止。
+从公开 2.7.19 或 2.7.20 升至 2.7.21 时，确认是安装器管理的旧版本、无在途操作或未决写入，记录已有任务和绑定。使用同一用户、HOME、密钥和数据目录。不清场，不重复创建任务。校验或快速检查失败立即停止。
 
 ~~~bash
 set -eu
 umask 077
 . "$HOME/.venvs/qmt/bin/activate"
 cd "$(mktemp -d "$HOME/.local/share/qmt-kit.XXXXXXXX")"
-tag=install-2.7.20-r2
+tag=install-2.7.21-r1
 curl -qfsSLO --proto '=https' "https://raw.githubusercontent.com/EricLee2077/qmt-install/$tag/SHA256SUMS"
-curl -qfsSLO --proto '=https' "https://github.com/EricLee2077/qmt-install/releases/download/$tag/QMT-2.7.20.zip"
-grep -Ex '[0-9a-f]{64}  QMT-2\.7\.20\.zip' SHA256SUMS > expected
+curl -qfsSLO --proto '=https' "https://github.com/EricLee2077/qmt-install/releases/download/$tag/QMT-2.7.21.zip"
+grep -Ex '[0-9a-f]{64}  QMT-2\.7\.21\.zip' SHA256SUMS > expected
 sha256sum -c expected
-python3 -I -m zipfile -e QMT-2.7.20.zip .
-cd QMT-2.7.20
+python3 -I -m zipfile -e QMT-2.7.21.zip .
+cd QMT-2.7.21
 sh install.sh --check
 sh install.sh --upgrade
 ~~~
 
 保留解压目录并记录路径。原有平台执行规则保持不变。
 
-切换后核对版本、`python3 -B -m qmt ops doctor --quick`、通知和任务绑定。若有兼容的上一版且需要退回，在安装包目录执行 `sh install.sh --rollback`。此操作只切换程序，不能撤销网盘操作、平台任务或恢复旧数据。没有可用上一版时保留现场，先查明原因。
+切换后核对版本、`python3 -B -m qmt ops doctor --quick`、通知和任务绑定。若有兼容的上一版且需要退回，在安装包目录执行 `sh install.sh --rollback`。原地升级保留原 PanSou，只有全新安装使用 Rust 版。此操作只切换程序，不能撤销网盘操作、平台任务或恢复旧数据。没有可用上一版时保留现场，先查明原因。
 
 ## 停用与卸载
 
@@ -58,4 +58,4 @@ sh install.sh --upgrade
 | `~/pansou` | 搜索服务、配置、日志与缓存 |
 | `~/.config/pansou-maintenance.json`、`~/.local/share/pansou-maintenance` | 维护配置和恢复状态 |
 | `~/qmt-runtime/quark`、`~/.agents/skills/quarkclouddrive` | CLI 运行副本与官方组件，可能与其他工具共用 |
-| `~/.venvs/qmt`、`~/.local/share/qmt-install-2.7.20-r2`、`~/.local/share/qmt-install-2.7.20-r1`、`~/.local/share/qmt-install-2.7.19-r7`、`~/.local/share/qmt-kit.*` | 虚拟环境与安装资料，逐项核对，勿批量删除 |
+| `~/.venvs/qmt`、`~/.local/share/qmt-install-2.7.21-r1`、`~/.local/share/qmt-install-2.7.20-r2`、`~/.local/share/qmt-install-2.7.19-r7`、`~/.local/share/qmt-kit.*` | 虚拟环境与安装资料，逐项核对，勿批量删除 |

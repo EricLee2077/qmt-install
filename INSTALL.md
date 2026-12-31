@@ -1,16 +1,16 @@
-# QMT 2.7.20 r2 · AI 安装指南
+# QMT 2.7.21 r1 · AI 安装指南
 
 **只报告已验证的状态。** 未验证写「待验证」，失败说明原因。安装脚本退出成功或 `doctor --quick` 返回 `ok=true`，都不能证明账号授权或自动追更可用。
 
-已有 2.7.20（含 r1）无需重装。已有 2.7.19 请走[原地升级](FAQ.md#升级与恢复)，不要执行全新安装。
+已有 2.7.19 或 2.7.20 请走[原地升级](FAQ.md#升级与恢复)。
 
 直接执行下方安装脚本一次，按输出处理授权。无需另跑回归测试或重复安装依赖。
 
 ## 1. 软件安装完成
 
-使用专用 Linux AMD64 或 ARM64、持久 HOME 和同一用户。阅读并保留[许可证](LICENSE)。先核对已有部署和任务，不覆盖、不重复创建、不清场、不真实转存。
+使用专用 Linux（至少 2560 MiB，推荐 3 GiB 以上）AMD64 或 ARM64、持久 HOME 和同一用户。阅读并保留[许可证](LICENSE)。先核对已有部署和任务，不覆盖、不重复创建、不清场、不真实转存。
 
-PanSou 可能通配监听且未启用认证。确认防火墙隔离外部入站连接（含随机端口），关闭自动端口转发。无法确认就停止。安装器不配置防火墙。
+官方 Rust 版使用 PANSOU_LOCAL_TEST=1 限定回环，本机请求具有管理权限。仅适用于可信单用户机器，禁止共享主机、账号插件和端口转发。确认防火墙隔离外部入站连接（含随机端口），关闭自动端口转发。无法确认就停止。安装器不配置防火墙。
 
 检查 Bash、curl、Python 3.9+、flock、diff、cmp 和 sha256sum。仅在获准时补依赖。脚本可通过非交互 apt 补齐 Node.js、ps、bsdtar 和 venv，其他环境需预装。
 
@@ -20,12 +20,12 @@ PanSou 可能通配监听且未启用认证。确认防火墙隔离外部入站�
 set -eu
 entry=$(mktemp)
 trap 'rm -f "$entry"' EXIT
-curl -qfsSL --proto '=https' --connect-timeout 10 --max-time 60 https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.20-r2/bootstrap.sh -o "$entry"
-echo "d6f8d9a427f33cc99970267fd53d349eefcc5f12136d98109d38d8877b97f631  $entry" | sha256sum -c -
+curl -qfsSL --proto '=https' --connect-timeout 10 --max-time 60 https://raw.githubusercontent.com/EricLee2077/qmt-install/install-2.7.21-r1/bootstrap.sh -o "$entry"
+echo "a12d614b15e83bcf00d6895d4c2027bab5e9dca9549e84f5605095df7e93b438  $entry" | sha256sum -c -
 bash "$entry" --private-network
 ~~~
 
-**通过条件**　脚本正常退出，快速检查通过，QMT 版本为 2.7.20，PanSou 健康，官方 CLI 校验通过。此时仅可报告软件安装完成。
+**通过条件**　脚本正常退出，快速检查通过，QMT 版本为 2.7.21，PanSou 健康，官方 CLI 校验通过。此时仅可报告软件安装完成。
 
 ## 2. 搜存功能可用
 
@@ -33,7 +33,7 @@ bash "$entry" --private-network
 
 ~~~sh
 . "$HOME/.venvs/qmt/bin/activate"
-cd "$HOME/.local/share/qmt-install-2.7.20-r2/QMT-2.7.20"
+cd "$HOME/.local/share/qmt-install-2.7.21-r1/QMT-2.7.21"
 ~~~
 
 - **夸克**　按 `~/.agents/skills/quarkclouddrive/` 下的 `SKILL.md` 和 `references/auth.md` 核对平台与登录状态。用 Node 调用 `scripts/quark-drive.cjs`，未授权时仅向本人展示官方登录入口。遇到 `-104` 停止，禁止伪装平台或索取 Cookie。
